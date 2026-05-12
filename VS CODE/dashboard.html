@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Login Data</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .header p {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+
+        .btn-back {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .btn-back:hover {
+            background: #7f8c8d;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            color: #888;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #f8f9fa;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 700;
+            color: #333;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 14px;
+            color: #555;
+        }
+
+        tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-email {
+            background: #e8f0fe;
+            color: #1f6feb;
+        }
+
+        .badge-google {
+            background: #fce8e6;
+            color: #d33427;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #888;
+        }
+
+        .empty-state h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .message {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .message.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        @media (max-width: 768px) {
+            .controls {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            th, td {
+                padding: 10px;
+            }
+
+            .header {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Student Sign-In Analytics</h1>
+            <p>Monitor East West University student sign-in events stored locally in browser storage.</p>
+            <div class="controls">
+                <a href="signin.html" class="btn btn-back">← Back to Sign In</a>
+                <button class="btn btn-primary" onclick="refreshData()">🔄 Refresh</button>
+                <button class="btn btn-secondary" onclick="exportData()">📥 Export CSV</button>
+                <button class="btn btn-danger" onclick="clearData()">🗑️ Clear Data</button>
+            </div>
+        </div>
+
+        <div id="message-container"></div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <h3>Total Sign-Ins</h3>
+                <div class="number" id="total-signins">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Registered Students</h3>
+                <div class="number" id="registered-students">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Unique Student IDs</h3>
+                <div class="number" id="unique-students">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Last Sign-In</h3>
+                <div class="number" id="last-signin">—</div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <div id="table-content"></div>
+        </div>
+    </div>
+
+    <script>
+        function getSignInEvents() {
+            try {
+                return JSON.parse(localStorage.getItem('signInEvents') || '[]');
+            } catch (error) {
+                console.error('Error reading data:', error);
+                return [];
+            }
+        }
+
+        function getRegisteredAccounts() {
+            try {
+                return JSON.parse(localStorage.getItem('ewuAccounts') || '[]');
+            } catch (error) {
+                console.error('Error reading accounts:', error);
+                return [];
+            }
+        }
+
+        function displayStats(events) {
+            const uniqueStudents = new Set(events.map(e => e.studentId)).size;
+            const lastSignIn = events.length > 0 ? events[events.length - 1].signedInAt : 'No sign-ins yet';
+
+            document.getElementById('total-signins').textContent = events.length;
+            document.getElementById('registered-students').textContent = getRegisteredAccounts().length;
+            document.getElementById('unique-students').textContent = uniqueStudents;
+            document.getElementById('last-signin').textContent = lastSignIn;
+        }
+
+        function displayTable(events) {
+            const tableContent = document.getElementById('table-content');
+
+            if (events.length === 0) {
+                tableContent.innerHTML = `
+                    <div class="empty-state">
+                        <h3>📭 No sign-in activity yet</h3>
+                        <p>Sign-ins appear here after students log in from the portal.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const html = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Signed In At</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${events.slice().reverse().map(event => `
+                            <tr>
+                                <td><strong>${event.studentId || '-'}</strong></td>
+                                <td>${event.name || '-'}</td>
+                                <td>${event.email || '-'}</td>
+                                <td>${event.signedInAt || '-'}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+            tableContent.innerHTML = html;
+        }
+
+        function refreshData() {
+            const events = getSignInEvents();
+            displayStats(events);
+            displayTable(events);
+            showMessage('✅ Data refreshed', 'success');
+        }
+
+        function showMessage(text, type) {
+            const container = document.getElementById('message-container');
+            container.innerHTML = `<div class="message ${type}">${text}</div>`;
+            setTimeout(() => {
+                container.innerHTML = '';
+            }, 4000);
+        }
+
+        function clearData() {
+            if (confirm('⚠️ Clear all sign-in records?\n\nThis cannot be undone!')) {
+                localStorage.setItem('signInEvents', JSON.stringify([]));
+                showMessage('✅ Sign-in data cleared', 'success');
+                refreshData();
+            }
+        }
+
+        function exportData() {
+            const events = getSignInEvents();
+            if (events.length === 0) {
+                showMessage('❌ No data to export', 'error');
+                return;
+            }
+
+            let csv = 'Student ID,Name,Email,Signed In At\n';
+            events.forEach(event => {
+                const row = [
+                    event.studentId || '-',
+                    event.name || '-',
+                    event.email || '-',
+                    event.signedInAt || '-'
+                ].map(cell => `"${cell}"`).join(',');
+                csv += row + '\n';
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', `ewu-signin-data-${new Date().toISOString().split('T')[0]}.csv`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            showMessage('✅ Exported as CSV', 'success');
+        }
+
+        window.addEventListener('load', function() {
+            showMessage('ℹ️ Student sign-in events are stored locally in browser storage.', 'info');
+            refreshData();
+        });
+
+        setInterval(refreshData, 10000);
+    </script>
+</body>
+</html>

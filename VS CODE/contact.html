@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - East West University</title>
+    <link rel="stylesheet" href="website-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>East West University</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="home.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="programs.html" class="nav-link">Programs</a></li>
+                <li><a href="admissions.html" class="nav-link">Admissions</a></li>
+                <li><a href="research.html" class="nav-link">Research</a></li>
+                <li><a href="faculty.html" class="nav-link">Faculty</a></li>
+                <li><a href="news.html" class="nav-link">News</a></li>
+                <li><a href="contact.html" class="nav-link active">Contact</a></li>
+                <li><a href="student-dashboard.html" class="nav-link">Dashboard</a></li>
+                <li><a href="signin.html" class="nav-link logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="contact-section">
+        <div class="contact-header">
+            <p class="eyebrow">Contact Us</p>
+            <h1>Get in Touch with East West University</h1>
+            <p>Reach out to our admissions team, faculty, or support center for help with applications, student services, and campus life.</p>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-card">
+                <h3>Campus Contact Information</h3>
+                <div class="contact-info">
+                    <div class="contact-info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Campus Address</strong>
+                            <p>Plot A/2, Main Road, Jahurul Islam City, Aftabnagar, Dhaka-1212, Bangladesh</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <strong>Phone</strong>
+                            <p>+880-2-988-6851 (Main)</p>
+                            <p>09666775577 (Helpline)</p>
+                            <p>Ext. 234 (Admissions)</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <strong>Email</strong>
+                            <p>admissions@ewubd.edu</p>
+                            <p>info@ewubd.edu</p>
+                            <p>vc@ewubd.edu (Vice-Chancellor)</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <strong>Office Hours</strong>
+                            <p>Sunday - Thursday: 9:00 AM - 5:00 PM</p>
+                            <p>Friday & Saturday: Closed</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-map">
+                    <div>
+                        <h4>Campus Map</h4>
+                        <p>Explore our main campus and student facilities at EWU.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h3>Send Us a Message</h3>
+                <form id="contactForm">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" placeholder="Your full name" required>
+
+                    <label for="contactEmail">Email Address</label>
+                    <input type="email" id="contactEmail" name="contactEmail" placeholder="you@example.com" required>
+
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" name="subject" placeholder="Subject" required>
+
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" placeholder="How can we help you?" required></textarea>
+
+                    <button type="submit">Submit Request</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About EWU</h4>
+                <p>East West University is committed to providing world-class education and fostering innovation.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="admissions.html">Admissions</a></li>
+                    <li><a href="programs.html">Programs</a></li>
+                    <li><a href="home.html">Home</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <p>📍 Dhaka, Bangladesh</p>
+                <p>📞 +880-2-988-6851</p>
+                <p>📧 admissions@ewubd.edu</p>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 East West University. All rights reserved.</p>
+            <p><strong>🚀 Website Created by: Faiyaj Ahmed</strong> | Student Developer & Designer</p>
+        </div>
+    </footer>
+
+    <script src="shared-components.js"></script>
+    <script src="website-script.js"></script>
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const fullName = document.getElementById('fullName').value.trim();
+            const contactEmail = document.getElementById('contactEmail').value.trim();
+            const subject = document.getElementById('subject').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            if (!fullName || !contactEmail || !subject || !message) {
+                alert('Please complete all fields before sending your message.');
+                return;
+            }
+
+            const contactRecord = {
+                id: Date.now(),
+                name: fullName,
+                email: contactEmail,
+                subject,
+                message,
+                submittedAt: new Date().toLocaleString()
+            };
+
+            const inquiries = JSON.parse(localStorage.getItem('contactInquiries') || '[]');
+            inquiries.push(contactRecord);
+            localStorage.setItem('contactInquiries', JSON.stringify(inquiries));
+
+            alert('Thank you, ' + fullName + '! Your message has been submitted. Our team will contact you shortly.');
+            document.getElementById('contactForm').reset();
+        });
+    </script>
+</body>
+</html>

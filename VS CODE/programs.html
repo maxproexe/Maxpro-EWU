@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programs - East West University</title>
+    <link rel="stylesheet" href="website-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .programs-hero {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .programs-container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .program-detail {
+            background: white;
+            margin-bottom: 3rem;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .program-detail:hover {
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .program-header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .program-icon {
+            font-size: 3rem;
+        }
+
+        .program-header h3 {
+            font-size: 1.8rem;
+            margin: 0;
+        }
+
+        .program-body {
+            padding: 2rem;
+        }
+
+        .program-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-item {
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .info-item strong {
+            color: #1e3a8a;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .program-description {
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            color: #64748b;
+        }
+
+        .program-features {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .program-features h4 {
+            color: #1e3a8a;
+            margin-bottom: 1rem;
+        }
+
+        .features-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .features-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .features-list li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #3b82f6;
+            font-weight: bold;
+        }
+
+        .apply-btn {
+            background: #f59e0b;
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .apply-btn:hover {
+            background: #f97316;
+            transform: translateY(-2px);
+        }
+
+        .creator-badge-small {
+            background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>East West University</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="home.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="programs.html" class="nav-link active">Programs</a></li>
+                <li><a href="admissions.html" class="nav-link">Admissions</a></li>
+                <li><a href="research.html" class="nav-link">Research</a></li>
+                <li><a href="faculty.html" class="nav-link">Faculty</a></li>
+                <li><a href="news.html" class="nav-link">News</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="student-dashboard.html" class="nav-link">Dashboard</a></li>
+                <li><a href="signin.html" class="nav-link logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="programs-hero">
+        <h1>Academic Programs at EWU</h1>
+        <p>29 Degree Programs Across Three Faculties</p>
+    </section>
+
+    <!-- Programs Content -->
+    <div class="programs-container">
+        <div class="creator-badge-small">
+            <p><strong>🎓 Website Built by Faiyaj Ahmed</strong> | Showcasing EWU's Excellence in Education</p>
+        </div>
+
+        <!-- Faculty of Sciences & Engineering -->
+        <div class="program-detail">
+            <div class="program-header">
+                <div class="program-icon"><i class="fas fa-atom"></i></div>
+                <h3>Faculty of Sciences & Engineering (FSE)</h3>
+            </div>
+            <div class="program-body">
+                <div class="program-description">
+                    <p>The Faculty of Sciences & Engineering offers cutting-edge programs in technology, engineering, and life sciences. Led by Dean Prof. Dr. Ahmed Wasif Reza, FSE emphasizes research, innovation, and industry collaboration.</p>
+                </div>
+                <div class="program-features">
+                    <h4>Undergraduate Programs</h4>
+                    <ul class="features-list">
+                        <li>B.Sc. in Computer Science & Engineering (140 credits, BAETE-accredited)</li>
+                        <li>B.Sc. in Electrical & Electronic Engineering (140 credits, BAETE-accredited)</li>
+                        <li>B.Sc. in Civil Engineering (140 credits, BAETE/IEB-accredited)</li>
+                        <li>B.Sc. in Genetic Engineering & Biotechnology (140 credits)</li>
+                        <li>B.Sc. in Mathematics (130-140 credits)</li>
+                        <li>B.Sc. in Data Science & Analytics (130 credits)</li>
+                        <li>B.Pharm in Pharmacy (140 credits, Pharmacy Council-accredited)</li>
+                    </ul>
+                </div>
+                <div class="program-features">
+                    <h4>Graduate Programs</h4>
+                    <ul class="features-list">
+                        <li>M.Sc. in Computer Science & Engineering (33 credits)</li>
+                        <li>M.Sc. in Data Science & Analytics (33 credits)</li>
+                        <li>M.Sc. in Cybersecurity (30 credits)</li>
+                        <li>M.Sc. in AI & Machine Learning (30 credits)</li>
+                        <li>M.Pharm in Clinical Pharmacy/Pharmaceutical Sciences (36 credits)</li>
+                    </ul>
+                </div>
+                <a href="admissions.html" class="apply-btn">Apply to FSE Programs</a>
+            </div>
+        </div>
+
+        <!-- Faculty of Liberal Arts & Social Sciences -->
+        <div class="program-detail">
+            <div class="program-header">
+                <div class="program-icon"><i class="fas fa-book-open"></i></div>
+                <h3>Faculty of Liberal Arts & Social Sciences (FLASS)</h3>
+            </div>
+            <div class="program-body">
+                <div class="program-description">
+                    <p>FLASS provides comprehensive education in humanities, social sciences, and law, fostering critical thinking and global perspectives.</p>
+                </div>
+                <div class="program-features">
+                    <h4>Undergraduate Programs</h4>
+                    <ul class="features-list">
+                        <li>BA in English (130 credits)</li>
+                        <li>LL.B (Honours) in Law (130 credits)</li>
+                        <li>BSS in Economics (130 credits)</li>
+                        <li>BSS in Sociology (130 credits)</li>
+                        <li>BSS in Information Studies & Library Science (130 credits)</li>
+                        <li>BSS in Public Health (130 credits)</li>
+                    </ul>
+                </div>
+                <div class="program-features">
+                    <h4>Graduate Programs</h4>
+                    <ul class="features-list">
+                        <li>MA in English/English Language Teaching (40-45 credits)</li>
+                        <li>LL.M (1-year professional, 40 credits)</li>
+                        <li>MSS in Economics (36 credits)</li>
+                        <li>MSS in Sociology (36 credits)</li>
+                        <li>MPRHGD in Public Health & Development (48 credits)</li>
+                    </ul>
+                </div>
+                <a href="admissions.html" class="apply-btn">Apply to FLASS Programs</a>
+            </div>
+        </div>
+
+        <!-- Faculty of Business & Economics -->
+        <div class="program-detail">
+            <div class="program-header">
+                <div class="program-icon"><i class="fas fa-briefcase"></i></div>
+                <h3>Faculty of Business & Economics (FBE)</h3>
+            </div>
+            <div class="program-body">
+                <div class="program-description">
+                    <p>FBE offers world-class business education with international accreditations, preparing students for global careers in business and finance.</p>
+                </div>
+                <div class="program-features">
+                    <h4>Undergraduate Programs</h4>
+                    <ul class="features-list">
+                        <li>BBA in Business Administration (130 credits, ACBSP & ACCA-accredited)</li>
+                        <li>BSS in Economics (130 credits)</li>
+                    </ul>
+                </div>
+                <div class="program-features">
+                    <h4>Graduate Programs</h4>
+                    <ul class="features-list">
+                        <li>MBA/MBA Executive (48-60 credits, ACBSP-accredited)</li>
+                        <li>MDS in Development Studies (36 credits)</li>
+                        <li>MSS in Economics (36 credits)</li>
+                    </ul>
+                </div>
+                <a href="admissions.html" class="apply-btn">Apply to FBE Programs</a>
+            </div>
+        </div>
+                        <strong>Credit Hours</strong>
+                        120 Credits
+                    </div>
+                </div>
+
+                <div class="program-description">
+                    Our Computer Science program prepares students for careers in software development, artificial intelligence, and data science. Students gain hands-on experience with latest programming languages and frameworks.
+                </div>
+
+                <div class="program-features">
+                    <h4>Core Specializations:</h4>
+                    <ul class="features-list">
+                        <li>Web Development & Mobile Apps</li>
+                        <li>Artificial Intelligence & Machine Learning</li>
+                        <li>Cloud Computing & DevOps</li>
+                        <li>Cybersecurity</li>
+                        <li>Data Science & Analytics</li>
+                        <li>Software Engineering</li>
+                    </ul>
+                </div>
+
+                <a href="admissions.html" class="apply-btn">Apply Now</a>
+            </div>
+        </div>
+
+        <!-- Business Administration Program -->
+        <div class="program-detail">
+            <div class="program-header">
+                <div class="program-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>Bachelor of Business Administration (BBA)</h3>
+            </div>
+            <div class="program-body">
+                <div class="program-info">
+                    <div class="info-item">
+                        <strong>Duration</strong>
+                        4 Years
+                    </div>
+                    <div class="info-item">
+                        <strong>Intake</strong>
+                        150 Students/Year
+                    </div>
+                    <div class="info-item">
+                        <strong>Credit Hours</strong>
+                        120 Credits
+                    </div>
+                </div>
+
+                <div class="program-description">
+                    Develop leadership and management skills through our comprehensive BBA program. Learn business strategy, finance, marketing, and operations management from industry professionals.
+                </div>
+
+                <div class="program-features">
+                    <h4>Core Specializations:</h4>
+                    <ul class="features-list">
+                        <li>Finance & Accounting</li>
+                        <li>Marketing & Brand Management</li>
+                        <li>Human Resource Management</li>
+                        <li>Operations & Supply Chain</li>
+                        <li>Entrepreneurship</li>
+                        <li>International Business</li>
+                    </ul>
+                </div>
+
+                <a href="admissions.html" class="apply-btn">Apply Now</a>
+            </div>
+        </div>
+
+        <!-- Engineering Program -->
+        <div class="program-detail">
+            <div class="program-header">
+                <div class="program-icon"><i class="fas fa-flask"></i></div>
+                <h3>Bachelor of Science in Engineering</h3>
+            </div>
+            <div class="program-body">
+                <div class="program-info">
+                    <div class="info-item">
+                        <strong>Duration</strong>
+                        4 Years
+                    </div>
+                    <div class="info-item">
+                        <strong>Intake</strong>
+                        100 Students/Year
+                    </div>
+                    <div class="info-item">
+                        <strong>Credit Hours</strong>
+                        130 Credits
+                    </div>
+                </div>
+
+                <div class="program-description">
+                    Build innovative solutions through advanced engineering education. Our program combines theoretical knowledge with practical laboratory work and industry internships.
+                </div>
+
+                <div class="program-features">
+                    <h4>Core Specializations:</h4>
+                    <ul class="features-list">
+                        <li>Civil Engineering</li>
+                        <li>Electrical Engineering</li>
+                        <li>Mechanical Engineering</li>
+                        <li>Chemical Engineering</li>
+                        <li>Environmental Engineering</li>
+                        <li>Power Systems & Renewable Energy</li>
+                    </ul>
+                </div>
+
+                <a href="admissions.html" class="apply-btn">Apply Now</a>
+            </div>
+        </div>
+
+        <!-- Life Sciences Program -->
+        <div class="program-detail">
+            <div class="program-header">
+                <div class="program-icon"><i class="fas fa-microscope"></i></div>
+                <h3>Bachelor of Science in Life Sciences</h3>
+            </div>
+            <div class="program-body">
+                <div class="program-info">
+                    <div class="info-item">
+                        <strong>Duration</strong>
+                        4 Years
+                    </div>
+                    <div class="info-item">
+                        <strong>Intake</strong>
+                        80 Students/Year
+                    </div>
+                    <div class="info-item">
+                        <strong>Credit Hours</strong>
+                        120 Credits
+                    </div>
+                </div>
+
+                <div class="program-description">
+                    Explore biological research and medical advancements with our comprehensive Life Sciences program. Gain expertise in molecular biology, genetics, and biotechnology.
+                </div>
+
+                <div class="program-features">
+                    <h4>Core Specializations:</h4>
+                    <ul class="features-list">
+                        <li>Molecular Biology</li>
+                        <li>Genetics & Genomics</li>
+                        <li>Biotechnology</li>
+                        <li>Microbiology</li>
+                        <li>Medical Science</li>
+                        <li>Environmental Biology</li>
+                    </ul>
+                </div>
+
+                <a href="admissions.html" class="apply-btn">Apply Now</a>
+            </div>
+        </div>
+
+        <!-- Postgraduate Program -->
+        <div class="program-detail">
+            <div class="program-header">
+                <div class="program-icon"><i class="fas fa-book"></i></div>
+                <h3>Master's Degree Programs</h3>
+            </div>
+            <div class="program-body">
+                <div class="program-info">
+                    <div class="info-item">
+                        <strong>Duration</strong>
+                        2 Years
+                    </div>
+                    <div class="info-item">
+                        <strong>Requirements</strong>
+                        Bachelor's Degree
+                    </div>
+                    <div class="info-item">
+                        <strong>Options</strong>
+                        5+ Programs
+                    </div>
+                </div>
+
+                <div class="program-description">
+                    Advance your career with our Master's programs designed for professionals seeking specialized expertise. Choose from multiple disciplines aligned with industry demands.
+                </div>
+
+                <div class="program-features">
+                    <h4>Available Master's Programs:</h4>
+                    <ul class="features-list">
+                        <li>M.Sc. in Computer Science</li>
+                        <li>MBA (Business Administration)</li>
+                        <li>M.Sc. in Engineering</li>
+                        <li>M.Sc. in Environmental Studies</li>
+                        <li>M.Sc. in Biotechnology</li>
+                    </ul>
+                </div>
+
+                <a href="admissions.html" class="apply-btn">Apply Now</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About EWU</h4>
+                <p>East West University is committed to providing world-class education and fostering innovation.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="admissions.html">Admissions</a></li>
+                    <li><a href="programs.html">Programs</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <p>📍 Dhaka, Bangladesh</p>
+                <p>📞 +880-2-XXXX-XXXX</p>
+                <p>📧 info@ewubd.edu</p>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 East West University. All rights reserved.</p>
+            <p><strong>🚀 Website Created by: Faiyaj Ahmed</strong> | Student Developer & Designer</p>
+        </div>
+    </footer>
+
+    <script src="shared-components.js"></script>
+    <script src="website-script.js"></script>
+</body>
+</html>

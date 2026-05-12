@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admissions - East West University</title>
+    <link rel="stylesheet" href="website-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .admissions-hero {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .admissions-container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .admissions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .requirements-section,
+        .application-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .requirements-section h2,
+        .application-section h2 {
+            color: #1e3a8a;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .requirements-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .requirements-list li {
+            padding: 0.8rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .requirements-list li:last-child {
+            border-bottom: none;
+        }
+
+        .requirements-list li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #3b82f6;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #1e3a8a;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.4);
+        }
+
+        .timeline {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+        }
+
+        .timeline h2 {
+            color: #1e3a8a;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+
+        .timeline-item {
+            padding: 1.5rem;
+            padding-left: 3rem;
+            position: relative;
+            border-left: 3px solid #3b82f6;
+            margin-bottom: 2rem;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+            border-left-color: #f59e0b;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -9px;
+            top: 1.5rem;
+            width: 15px;
+            height: 15px;
+            background: #3b82f6;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px #3b82f6;
+        }
+
+        .timeline-item:last-child::before {
+            background: #f59e0b;
+            box-shadow: 0 0 0 2px #f59e0b;
+        }
+
+        .timeline-item h4 {
+            color: #1e3a8a;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .timeline-item p {
+            color: #64748b;
+            margin: 0;
+        }
+
+        .creator-badge {
+            background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .admissions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>East West University</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="home.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="programs.html" class="nav-link">Programs</a></li>
+                <li><a href="admissions.html" class="nav-link active">Admissions</a></li>
+                <li><a href="research.html" class="nav-link">Research</a></li>
+                <li><a href="faculty.html" class="nav-link">Faculty</a></li>
+                <li><a href="news.html" class="nav-link">News</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="student-dashboard.html" class="nav-link">Dashboard</a></li>
+                <li><a href="signin.html" class="nav-link logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="admissions-hero">
+        <h1>Admissions at EWU</h1>
+        <p>Join 10-12,000 students in world-class programs with extensive scholarship support</p>
+    </section>
+
+    <!-- Admissions Content -->
+    <div class="admissions-container">
+        <div class="creator-badge">
+            <p><strong>🎓 Online Admissions Portal by Faiyaj Ahmed</strong> | Apply with confidence and claim scholarship support up to 100%.</p>
+        </div>
+
+        <!-- Application Timeline -->
+        <div class="timeline">
+            <h2>Admission Process</h2>
+            <div class="timeline-item">
+                <h4>Application Period</h4>
+                <p>January - August each year for Fall semester admission</p>
+            </div>
+            <div class="timeline-item">
+                <h4>Entrance Examination</h4>
+                <p>Written test covering English, Mathematics, and Analytical skills</p>
+            </div>
+            <div class="timeline-item">
+                <h4>Interview</h4>
+                <p>Personal interview for shortlisted candidates</p>
+            </div>
+            <div class="timeline-item">
+                <h4>Final Selection</h4>
+                <p>Based on academic merit, test scores, and interview performance</p>
+            </div>
+        </div>
+
+        <!-- Admissions Grid -->
+        <div class="admissions-grid">
+            <!-- Requirements Section -->
+            <div class="requirements-section">
+                <h2>Admission Requirements</h2>
+
+                <h3 style="color: #1e3a8a; margin-top: 1.5rem; margin-bottom: 1rem;">Undergraduate Programs</h3>
+                <ul class="requirements-list">
+                    <li>Higher Secondary Certificate (HSC) or equivalent with minimum GPA 2.5</li>
+                    <li>SSC/O-Level certificate with minimum GPA 2.5</li>
+                    <li>English proficiency (TOEFL/IELTS or EWU English test)</li>
+                    <li>Pass EWU entrance examination</li>
+                    <li>Medical certificate</li>
+                    <li>Character certificate</li>
+                </ul>
+
+                <h3 style="color: #1e3a8a; margin-top: 2rem; margin-bottom: 1rem;">Graduate Programs</h3>
+                <ul class="requirements-list">
+                    <li>Bachelor's degree from recognized university with minimum CGPA 2.5</li>
+                    <li>Relevant work experience (preferred for MBA)</li>
+                    <li>English proficiency test scores</li>
+                    <li>Statement of purpose and recommendation letters</li>
+                    <li>Research proposal (for research-based programs)</li>
+                </ul>
+
+                <h3 style="color: #1e3a8a; margin-top: 2rem; margin-bottom: 1rem;">Tuition & Fees</h3>
+                <ul class="requirements-list">
+                    <li>Undergraduate: BDT 4,500-5,500 per credit (approx. $40-50 USD)</li>
+                    <li>Graduate: BDT 5,000-6,500 per credit (approx. $45-60 USD)</li>
+                    <li>Engineering programs: Higher fees due to lab costs</li>
+                    <li>Scholarships available: Merit-based (up to 100%), need-based, sports</li>
+                    <li>Payment plans and installment options available</li>
+                </ul>
+            </div>
+
+            <!-- Application Form Section -->
+            <div class="application-section">
+                <h2>Quick Application</h2>
+                <p style="color: #64748b; margin-bottom: 1.5rem;">Fill out this form and we'll get back to you shortly</p>
+
+                <form id="admission-form">
+                    <div class="form-group">
+                        <label for="full-name">Full Name *</label>
+                        <input type="text" id="full-name" name="full-name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="program">Program of Interest *</label>
+                        <select id="program" name="program" required>
+                            <option value="">Select a program</option>
+                            <option value="cs">Bachelor's in Computer Science</option>
+                            <option value="bba">Bachelor's in Business Administration</option>
+                            <option value="eng">Bachelor's in Engineering</option>
+                            <option value="life">Bachelor's in Life Sciences</option>
+                            <option value="mcs">Master's in Computer Science</option>
+                            <option value="mba">MBA</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="education">Highest Education Level *</label>
+                        <select id="education" name="education" required>
+                            <option value="">Select level</option>
+                            <option value="hsc">Higher Secondary (HSC)</option>
+                            <option value="bachelor">Bachelor's Degree</option>
+                            <option value="diploma">Diploma</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message (Optional)</label>
+                        <textarea id="message" name="message" placeholder="Tell us about yourself..."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Submit Application</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About EWU</h4>
+                <p>East West University is committed to providing world-class education and fostering innovation.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="admissions.html">Admissions</a></li>
+                    <li><a href="programs.html">Programs</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <p>📍 Dhaka, Bangladesh</p>
+                <p>📞 +880-2-XXXX-XXXX</p>
+                <p>📧 info@ewubd.edu</p>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 East West University. All rights reserved.</p>
+            <p><strong>🚀 Website Created by: Faiyaj Ahmed</strong> | Student Developer & Designer</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('admission-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                fullName: document.getElementById('full-name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                program: document.getElementById('program').value,
+                education: document.getElementById('education').value,
+                message: document.getElementById('message').value,
+                timestamp: new Date().toLocaleString()
+            };
+
+            // Save to localStorage
+            let applications = JSON.parse(localStorage.getItem('admissionApplications') || '[]');
+            applications.push(formData);
+            localStorage.setItem('admissionApplications', JSON.stringify(applications));
+
+            alert(`Thank you, ${formData.fullName}! Your application has been submitted successfully. We will contact you at ${formData.email} within 2 business days.`);
+            this.reset();
+        });
+    </script>
+    <script src="shared-components.js"></script>
+    <script src="website-script.js"></script>
+</body>
+</html>

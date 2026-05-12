@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EWU Faculty Profiles</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://kit.fontawesome.com/a2d9d2f6d8.js" crossorigin="anonymous"></script>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #eef2ff; color: #111827; }
+        .page-header { background: linear-gradient(135deg, #3730a3, #2563eb); color: white; padding: 72px 24px; text-align: center; }
+        .page-header h1 { margin-bottom: 16px; font-size: 3rem; }
+        .page-header p { max-width: 760px; margin: 0 auto; font-size: 1rem; line-height: 1.85; }
+        .section { max-width: 1180px; margin: 0 auto; padding: 60px 24px; }
+        .section-title { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+        .section-title h2 { font-size: 2rem; }
+        .bio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+        .profile-card { background: white; border-radius: 24px; padding: 28px; box-shadow: 0 18px 48px rgba(15, 23, 42, 0.08); }
+        .profile-card h3 { margin-bottom: 12px; font-size: 1.25rem; }
+        .profile-card p { color: #475569; line-height: 1.75; margin-bottom: 12px; }
+        .profile-card .tag { display: inline-flex; align-items: center; gap: 6px; background: #eef2ff; color: #1d4ed8; padding: 8px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; }
+        .profile-card ul { margin-top: 12px; list-style: none; padding-left: 0; color: #475569; }
+        .profile-card li { margin-bottom: 8px; }
+        .footer { padding: 32px 24px; text-align: center; color: #475569; }
+        @media (max-width: 768px) { .page-header h1 { font-size: 2.3rem; } .section { padding: 40px 16px; } }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>East West University</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="home.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="programs.html" class="nav-link">Programs</a></li>
+                <li><a href="admissions.html" class="nav-link">Admissions</a></li>
+                <li><a href="research.html" class="nav-link">Research</a></li>
+                <li><a href="faculty.html" class="nav-link active">Faculty</a></li>
+                <li><a href="news.html" class="nav-link">News</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="student-dashboard.html" class="nav-link">Dashboard</a></li>
+                <li><a href="signin.html" class="nav-link logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <span class="tagline">Faculty Leadership at EWU</span>
+        <h1>Meet the professors shaping research, learning, and campus excellence.</h1>
+        <p>Our faculty bring global expertise, national research awards, and student mentorship into every classroom and lab. These profiles highlight academic leaders, industry collaborators and changemakers across EWU.</p>
+    </header>
+
+    <section class="section">
+        <div class="section-title">
+            <h2>Academic Leadership</h2>
+        </div>
+        <div class="bio-grid">
+            <div class="profile-card">
+                <h3>Prof. Dr. Shams Rahman</h3>
+                <p>Vice Chancellor, East West University. A respected economist and strategic leader dedicated to strengthening EWU’s role in national development, higher education reform, and research-driven growth.</p>
+                <div class="tag"><i class="fas fa-award"></i> Economics & Leadership</div>
+                <ul>
+                    <li>Chaired academic councils for campus innovation</li>
+                    <li>Guides policy research on sustainable education</li>
+                    <li>Mentors faculty research clusters</li>
+                </ul>
+            </div>
+            <div class="profile-card">
+                <h3>Prof. Dr. Ahmed Wasif Reza</h3>
+                <p>Dean, Faculty of Science & Engineering. Leads interdisciplinary research in robotics, environmental engineering, and computer science with emphasis on student innovation and real-world labs.</p>
+                <div class="tag"><i class="fas fa-atom"></i> Science & Engineering</div>
+                <ul>
+                    <li>Published in international engineering journals</li>
+                    <li>Directed collaborative lab projects</li>
+                    <li>Supports STEM student research fellowships</li>
+                </ul>
+            </div>
+            <div class="profile-card">
+                <h3>Prof. Dr. Mohammed Farashuddin</h3>
+                <p>Chairperson, Board of Trustees. A leader who advances EWU’s academic mission through strategic partnerships, quality assurance, and investment in research infrastructure.</p>
+                <div class="tag"><i class="fas fa-handshake"></i> Governance & Strategy</div>
+                <ul>
+                    <li>Drives university-industry collaboration</li>
+                    <li>Champion of scholarship and research funding</li>
+                    <li>Promotes global faculty exchange programs</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-title">
+            <h2>Distinguished Faculty Profiles</h2>
+        </div>
+        <div class="bio-grid">
+            <div class="profile-card">
+                <h3>Dr. Amina Chowdhury</h3>
+                <p>Associate Professor of Computer Science, researcher in artificial intelligence and cybersecurity. She leads student teams working on machine learning solutions for local industries.</p>
+                <div class="tag"><i class="fas fa-laptop-code"></i> AI & Cybersecurity</div>
+            </div>
+            <div class="profile-card">
+                <h3>Dr. Tanvir Ahmed</h3>
+                <p>Senior Lecturer, Department of Business Administration. His research focuses on entrepreneurial development, supply chain resilience, and sustainable finance.</p>
+                <div class="tag"><i class="fas fa-briefcase"></i> Business Innovation</div>
+            </div>
+            <div class="profile-card">
+                <h3>Dr. Farida Khan</h3>
+                <p>Professor of Law and public policy expert. She has guided students through national moot court competitions and engages in research on legal reform and social justice.</p>
+                <div class="tag"><i class="fas fa-gavel"></i> Law & Policy</div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>Faculty development and research success are core priorities of EWU’s vision for 2030.</p>
+        <p>Powered by <strong>Faiyaj Ahmed</strong></p>
+    </footer>
+    <script src="shared-components.js"></script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - EWU Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://kit.fontawesome.com/a2d9d2f6d8.js" crossorigin="anonymous"></script>
+    <style>
+        body { margin: 0; font-family: 'Segoe UI', sans-serif; background: #eff6ff; color: #0f172a; }
+        .navbar { background: white; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 10; }
+        .nav-container { max-width: 1180px; margin: 0 auto; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+        .logo { display: flex; align-items: center; gap: 12px; font-weight: 700; color: #1e293b; }
+        .logo i { color: #2563eb; }
+        .nav-menu { display: flex; flex-wrap: wrap; gap: 12px; list-style: none; margin: 0; padding: 0; }
+        .nav-link { color: #475569; text-decoration: none; padding: 8px 12px; border-radius: 999px; transition: background 0.2s ease; }
+        .nav-link:hover, .nav-link.active { color: #1d4ed8; background: #e0f2fe; }
+        .logout { background: #f8fafc; }
+        .header { background: linear-gradient(135deg, #3b82f6, #2563eb); color: white; padding: 60px 24px; }
+        .header h1 { margin: 0 0 16px; font-size: 2.75rem; }
+        .header p { max-width: 760px; line-height: 1.75; font-size: 1.05rem; }
+        .dashboard-grid { max-width: 1180px; margin: -40px auto 0; padding: 0 24px 60px; display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+        .card { background: white; border-radius: 24px; padding: 24px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08); }
+        .card h2 { font-size: 1.5rem; margin-bottom: 18px; }
+        .stats-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-bottom: 24px; }
+        .stat-tile { background: #f8fafc; border-radius: 18px; padding: 18px; }
+        .stat-tile h3 { margin: 0 0 8px; font-size: 0.9rem; letter-spacing: 0.08em; color: #475569; text-transform: uppercase; }
+        .stat-tile span { display: block; font-size: 2rem; font-weight: 700; color: #0f172a; }
+        .details-list { list-style: none; padding: 0; margin: 0; color: #475569; }
+        .details-list li { margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+        .details-list li i { color: #2563eb; width: 22px; }
+        .button-group { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+        .button-group a, .button-group button { text-decoration: none; background: #2563eb; color: white; border: none; padding: 12px 20px; border-radius: 999px; font-weight: 600; cursor: pointer; transition: background 0.2s ease; }
+        .button-group a:hover, .button-group button:hover { background: #1d4ed8; }
+        .activity-list { list-style: none; margin: 0; padding: 0; }
+        .activity-item { background: #f8fafc; border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+        .activity-item h4 { margin: 0 0 8px; font-size: 1rem; }
+        .activity-item p { margin: 0; color: #475569; font-size: 0.95rem; }
+        .footer { text-align: center; padding: 24px; color: #64748b; }
+        @media (max-width: 960px) { .dashboard-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>East West University</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="home.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="programs.html" class="nav-link">Programs</a></li>
+                <li><a href="admissions.html" class="nav-link">Admissions</a></li>
+                <li><a href="research.html" class="nav-link">Research</a></li>
+                <li><a href="faculty.html" class="nav-link">Faculty</a></li>
+                <li><a href="news.html" class="nav-link">News</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="student-dashboard.html" class="nav-link active">Dashboard</a></li>
+                <li><a href="signin.html" class="nav-link logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="header">
+        <h1>Welcome back, <span id="profileName">Student</span></h1>
+        <p>Your personalized EWU student portal. Track your sign-in history, access university resources, and view the latest academic highlights from your campus.</p>
+    </header>
+
+    <main class="dashboard-grid">
+        <section class="card">
+            <h2>Student Summary</h2>
+            <ul class="details-list">
+                <li><i class="fas fa-user"></i><strong>Name:</strong> <span id="studentName">—</span></li>
+                <li><i class="fas fa-id-badge"></i><strong>Student ID:</strong> <span id="studentId">—</span></li>
+                <li><i class="fas fa-envelope"></i><strong>Email:</strong> <span id="studentEmail">—</span></li>
+                <li><i class="fas fa-clock"></i><strong>Last Sign-In:</strong> <span id="studentLastSignIn">—</span></li>
+            </ul>
+            <div class="button-group">
+                <a href="home.html">Visit Home</a>
+                <a href="research.html">Explore Research</a>
+                <button onclick="logoutUser()">Logout</button>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Quick Campus Metrics</h2>
+            <div class="stats-grid">
+                <div class="stat-tile">
+                    <h3>My Sign-Ins</h3>
+                    <span id="mySignIns">0</span>
+                </div>
+                <div class="stat-tile">
+                    <h3>Registered Students</h3>
+                    <span id="registeredCount">0</span>
+                </div>
+                <div class="stat-tile">
+                    <h3>Unique Logins</h3>
+                    <span id="uniqueCount">0</span>
+                </div>
+                <div class="stat-tile">
+                    <h3>Recent Activity</h3>
+                    <span id="recentCount">0</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" style="grid-column: 1 / -1;">
+            <h2>Recent Sign-In Activity</h2>
+            <ul class="activity-list" id="activityFeed">
+                <li class="activity-item"><p>Loading your sign-in history...</p></li>
+            </ul>
+        </section>
+
+        <section class="card" style="grid-column: 1 / -1;">
+            <h2>EWU Insight</h2>
+            <p>Explore the latest campus news, research breakthroughs, and student success stories. EWU is building a student-focused portal where your academic pathway and career preparation connect in one place.</p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Dashboard created by <strong>Faiyaj Ahmed</strong>. Secure student access with browser-based authentication.</p>
+    </footer>
+
+    <script src="shared-components.js"></script>
+    <script>
+        function loadStudentData() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+            if (!currentUser) {
+                window.location.href = 'signin.html';
+                return;
+            }
+
+            document.getElementById('profileName').textContent = currentUser.name;
+            document.getElementById('studentName').textContent = currentUser.name;
+            document.getElementById('studentId').textContent = currentUser.studentId;
+            document.getElementById('studentEmail').textContent = currentUser.email;
+            document.getElementById('studentLastSignIn').textContent = currentUser.signedInAt;
+
+            const events = JSON.parse(localStorage.getItem('signInEvents') || '[]');
+            const myEvents = events.filter(event => event.email === currentUser.email);
+            const uniqueCount = new Set(events.map(event => event.email)).size;
+            const registeredCount = JSON.parse(localStorage.getItem('ewuAccounts') || '[]').length;
+
+            document.getElementById('mySignIns').textContent = myEvents.length;
+            document.getElementById('registeredCount').textContent = registeredCount;
+            document.getElementById('uniqueCount').textContent = uniqueCount;
+            document.getElementById('recentCount').textContent = Math.min(myEvents.length, 5);
+
+            const feed = document.getElementById('activityFeed');
+            if (myEvents.length === 0) {
+                feed.innerHTML = '<li class="activity-item"><p>No sign-in records found. Use your account to sign in and start using the portal.</p></li>';
+                return;
+            }
+
+            const recentEvents = myEvents.slice(-5).reverse();
+            feed.innerHTML = recentEvents.map(event => `
+                <li class="activity-item">
+                    <h4>Signed in on ${event.signedInAt}</h4>
+                    <p>Welcome back, <strong>${event.name}</strong>. Your EWU portal is ready.</p>
+                </li>
+            `).join('');
+        }
+
+        function logoutUser() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'signin.html';
+        }
+
+        window.addEventListener('DOMContentLoaded', loadStudentData);
+    </script>
+</body>
+</html>
